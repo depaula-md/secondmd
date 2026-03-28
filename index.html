@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second MD by dePaula</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface2: #fbfbfd;
+    --border: #e5e5ea;
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #aeaeb2;
+    --accent: #0071e3;
+    --accent-light: #e8f0fe;
+    --green: #34c759;
+    --green-light: #e9f9ee;
+    --red: #ff3b30;
+    --red-light: #fff0ef;
+    --orange: #ff9500;
+    --orange-light: #fff5e6;
+    --blue-pastel: #d4e4f7;
+    --pink-pastel: #fce4ec;
+    --lavender: #ede7f6;
+    --mint: #e0f2f1;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+    --font: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── LOGIN ─────────────────────────────────── */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #f0f4ff 0%, #fafafa 50%, #f5f0ff 100%);
+  }
+  .login-card {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 56px 48px;
+    width: 400px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+  .login-logo {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, #d4e4f7, #c8d8f0);
+    border-radius: 20px;
+    margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .login-title {
+    font-size: 24px; font-weight: 600; letter-spacing: -0.5px;
+    color: var(--text-primary); margin-bottom: 4px;
+  }
+  .login-subtitle {
+    font-size: 14px; color: var(--text-secondary); margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .login-field { margin-bottom: 16px; text-align: left; }
+  .login-field label {
+    display: block; font-size: 12px; font-weight: 500;
+    color: var(--text-secondary); margin-bottom: 6px; letter-spacing: 0.2px;
+  }
+  .login-field input {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 15px; font-family: var(--font); color: var(--text-primary);
+    background: var(--bg); outline: none; transition: border 0.2s;
+  }
+  .login-field input:focus { border-color: var(--accent); background: white; }
+  .login-error {
+    font-size: 13px; color: var(--red); margin-bottom: 12px;
+    display: none; text-align: center;
+  }
+  .btn-primary {
+    width: 100%; padding: 13px; background: var(--accent);
+    color: white; border: none; border-radius: var(--radius-sm);
+    font-size: 15px; font-weight: 500; font-family: var(--font);
+    cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+    letter-spacing: -0.1px;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* ─── APP SHELL ─────────────────────────────── */
+  #app { display: none; min-height: 100vh; }
+
+  .topbar {
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .topbar-brand { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; color: var(--text-primary); }
+  .topbar-brand span { color: var(--accent); }
+  .topbar-user {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--blue-pastel);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+  }
+  .btn-logout {
+    padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; font-size: 12px; color: var(--text-secondary);
+    cursor: pointer; font-family: var(--font); transition: background 0.2s;
+  }
+  .btn-logout:hover { background: var(--bg); }
+
+  .main-content { padding: 40px 32px; max-width: 1200px; margin: 0 auto; }
+
+  /* ─── SCREENS ────────────────────────────────── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ─── HOME ───────────────────────────────────── */
+  .home-hero { margin-bottom: 48px; }
+  .home-hero h1 { font-size: 36px; font-weight: 600; letter-spacing: -1px; color: var(--text-primary); }
+  .home-hero p { font-size: 16px; color: var(--text-secondary); margin-top: 6px; }
+
+  .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .home-card {
+    background: var(--surface); border-radius: 20px;
+    padding: 32px 28px; cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .home-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+  .home-card-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+  }
+  .icon-agenda { background: var(--blue-pastel); }
+  .icon-fat { background: var(--mint); }
+  .icon-med { background: var(--pink-pastel); }
+  .home-card h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 6px; }
+  .home-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .card-arrow { float: right; color: var(--text-tertiary); font-size: 18px; margin-top: -22px; }
+
+  /* ─── PAGE HEADER ────────────────────────────── */
+  .page-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .page-header-left { display: flex; align-items: center; gap: 14px; }
+  .btn-back {
+    width: 36px; height: 36px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface);
+    cursor: pointer; font-size: 16px; display: flex; align-items: center;
+    justify-content: center; transition: background 0.2s; color: var(--text-primary);
+  }
+  .btn-back:hover { background: var(--bg); }
+  .page-title { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; }
+
+  /* ─── BUTTONS ────────────────────────────────── */
+  .btn {
+    padding: 9px 18px; border-radius: var(--radius-sm); border: none;
+    font-size: 14px; font-weight: 500; font-family: var(--font);
+    cursor: pointer; transition: opacity 0.2s, transform 0.1s; display: inline-flex;
+    align-items: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-blue { background: var(--accent); color: white; }
+  .btn-blue:hover { opacity: 0.85; }
+  .btn-ghost { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--bg); }
+  .btn-red { background: var(--red-light); color: var(--red); }
+  .btn-red:hover { opacity: 0.8; }
+  .btn-green { background: var(--green-light); color: var(--green); }
+  .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+
+  /* ─── MODAL ──────────────────────────────────── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+    display: none; align-items: center; justify-content: center; z-index: 999;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: 20px;
+    padding: 32px; width: 480px; max-width: 95vw;
+    box-shadow: var(--shadow-lg); animation: modalIn 0.2s ease;
+    max-height: 90vh; overflow-y: auto;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-title { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 24px; }
+  .form-field { margin-bottom: 16px; }
+  .form-field label { display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; }
+  .form-field input, .form-field select {
+    width: 100%; padding: 10px 14px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 14px; font-family: var(--font); color: var(--text-primary);
+    background: var(--bg); outline: none; transition: border 0.2s;
+  }
+  .form-field input:focus, .form-field select:focus { border-color: var(--accent); background: white; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+
+  /* ─── AGENDA ─────────────────────────────────── */
+  .agenda-toolbar {
+    display: flex; gap: 12px; align-items: center; margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .doctor-tabs { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+  .doctor-tab {
+    padding: 7px 16px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: var(--surface); font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; color: var(--text-secondary);
+    font-family: var(--font);
+  }
+  .doctor-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .doctor-tab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .date-nav { display: flex; align-items: center; gap: 10px; }
+  .date-nav button {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface);
+    cursor: pointer; font-size: 14px; transition: background 0.2s;
+  }
+  .date-nav button:hover { background: var(--bg); }
+  .date-label { font-size: 14px; font-weight: 500; min-width: 130px; text-align: center; }
+
+  .agenda-grid {
+    background: var(--surface); border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .agenda-slot {
+    display: grid; grid-template-columns: 80px 1fr;
+    border-bottom: 1px solid var(--border); min-height: 56px;
+  }
+  .agenda-slot:last-child { border-bottom: none; }
+  .slot-time {
+    padding: 16px; font-size: 12px; font-weight: 500; color: var(--text-tertiary);
+    background: var(--surface2); border-right: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .slot-content { padding: 8px 16px; display: flex; align-items: center; }
+  .slot-empty {
+    width: 100%; padding: 10px 14px; border-radius: var(--radius-sm);
+    border: 1.5px dashed var(--border); background: transparent;
+    font-size: 13px; color: var(--text-tertiary); cursor: pointer;
+    font-family: var(--font); text-align: left; transition: all 0.2s;
+  }
+  .slot-empty:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .slot-appointment {
+    width: 100%; background: var(--blue-pastel); border-radius: var(--radius-sm);
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    border-left: 3px solid var(--accent);
+  }
+  .slot-appointment.paid { background: var(--green-light); border-left-color: var(--green); }
+  .slot-appointment.return { background: var(--lavender); border-left-color: #7c3aed; }
+  .appt-info { flex: 1; }
+  .appt-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .appt-meta { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .appt-actions { display: flex; gap: 6px; }
+
+  /* ─── FATURAMENTO ────────────────────────────── */
+  .fat-filters { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+  .filter-chip {
+    padding: 6px 14px; border-radius: 16px; border: 1.5px solid var(--border);
+    background: var(--surface); font-size: 13px; cursor: pointer;
+    transition: all 0.2s; font-family: var(--font); color: var(--text-secondary);
+  }
+  .filter-chip.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+  .fat-table {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow);
+  }
+  .fat-table-header {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
+    padding: 12px 20px; background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .fat-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+    align-items: center; transition: background 0.15s;
+  }
+  .fat-row:last-child { border-bottom: none; }
+  .fat-row:hover { background: var(--surface2); }
+  .fat-row .patient-name { font-size: 14px; font-weight: 500; }
+  .fat-row .patient-meta { font-size: 12px; color: var(--text-secondary); }
+  .fat-row .cell { font-size: 14px; color: var(--text-primary); }
+  .badge {
+    display: inline-flex; align-items: center; padding: 3px 10px;
+    border-radius: 12px; font-size: 12px; font-weight: 500;
+  }
+  .badge-green { background: var(--green-light); color: #1a7a3a; }
+  .badge-orange { background: var(--orange-light); color: #b36000; }
+  .badge-blue { background: var(--lavender); color: #5b21b6; }
+
+  /* ─── STATS ──────────────────────────────────── */
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--surface); border-radius: var(--radius); padding: 22px 24px;
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; margin-bottom: 6px; }
+  .stat-value { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; }
+  .stat-value.green { color: var(--green); }
+  .stat-value.blue { color: var(--accent); }
+  .stat-value.orange { color: var(--orange); }
+
+  /* ─── EMPTY STATE ────────────────────────────── */
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-tertiary); }
+  .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-state p { font-size: 15px; }
+
+  /* ─── TOAST ──────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #1d1d1f; color: white; padding: 12px 24px; border-radius: 14px;
+    font-size: 14px; font-weight: 500; z-index: 9999;
+    transition: transform 0.3s ease; pointer-events: none; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── SCROLLBAR ──────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN ══════════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">🏥</div>
+    <div class="login-title">Second MD</div>
+    <div class="login-subtitle">by dePaula</div>
+    <div class="login-field">
+      <label>USUÁRIO</label>
+      <input type="text" id="login-user" placeholder="Digite seu login" />
+    </div>
+    <div class="login-field">
+      <label>SENHA</label>
+      <input type="password" id="login-pass" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()" />
+    </div>
+    <div class="login-error" id="login-error">Usuário ou senha incorretos</div>
+    <button class="btn-primary" onclick="doLogin()">Entrar</button>
+  </div>
+</div>
+
+<!-- ═══ APP ══════════════════════════════════════════════════════════════ -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-brand">Second MD <span>by dePaula</span></div>
+    <div class="topbar-user">
+      <div class="avatar" id="user-avatar">A</div>
+      <span id="user-name">Admin</span>
+      <button class="btn-logout" onclick="doLogout()">Sair</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="home-hero">
+        <h1>Bem-vindo 👋</h1>
+        <p>Selecione uma área para começar</p>
+      </div>
+      <div class="home-grid">
+        <div class="home-card" onclick="goTo('agenda')">
+          <div class="home-card-icon icon-agenda">📅</div>
+          <h2>Agenda</h2>
+          <p>Gerenciar agendamentos, cadastrar pacientes e organizar consultas por médico.</p>
+          <div class="card-arrow">›</div>
+        </div>
+        <div class="home-card" onclick="goTo('faturamento')">
+          <div class="home-card-icon icon-fat">💳</div>
+          <h2>Faturamento</h2>
+          <p>Controlar pagamentos, status de consultas e relatório financeiro da clínica.</p>
+          <div class="card-arrow">›</div>
+        </div>
+        <div class="home-card" onclick="goTo('atendimento')" style="opacity:0.55;pointer-events:none">
+          <div class="home-card-icon icon-med">🩺</div>
+          <h2>Atendimento Médico</h2>
+          <p>Prontuários eletrônicos, prescrições e evolução clínica dos pacientes.</p>
+          <div class="card-arrow">›</div>
+          <div style="margin-top:12px;font-size:11px;color:var(--text-tertiary);font-weight:500">EM BREVE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="screen" id="screen-agenda">
+      <div class="page-header">
+        <div class="page-header-left">
+          <button class="btn-back" onclick="goTo('home')">‹</button>
+          <div class="page-title">Agenda</div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-ghost" onclick="openModal('modal-add-doctor')">+ Médico</button>
+          <button class="btn btn-ghost" onclick="openModal('modal-slot-config')">⚙ Intervalo</button>
+          <button class="btn btn-blue" onclick="openModal('modal-add-patient')">+ Paciente</button>
+        </div>
+      </div>
+
+      <div class="agenda-toolbar">
+        <div class="doctor-tabs" id="doctor-tabs"></div>
+        <div class="date-nav">
+          <button onclick="changeDate(-1)">‹</button>
+          <div class="date-label" id="date-label"></div>
+          <button onclick="changeDate(1)">›</button>
+        </div>
+      </div>
+
+      <div class="agenda-grid" id="agenda-grid"></div>
+    </div>
+
+    <!-- FATURAMENTO -->
+    <div class="screen" id="screen-faturamento">
+      <div class="page-header">
+        <div class="page-header-left">
+          <button class="btn-back" onclick="goTo('home')">‹</button>
+          <div class="page-title">Faturamento</div>
+        </div>
+      </div>
+      <div class="stats-row" id="fat-stats"></div>
+      <div class="fat-filters">
+        <div class="filter-chip active" onclick="filterFat('all',this)">Todos</div>
+        <div class="filter-chip" onclick="filterFat('pago',this)">Pago</div>
+        <div class="filter-chip" onclick="filterFat('pendente',this)">Pendente</div>
+        <div class="filter-chip" onclick="filterFat('retorno',this)">Retorno</div>
+      </div>
+      <div class="fat-table">
+        <div class="fat-table-header">
+          <div>Paciente</div>
+          <div>Data</div>
+          <div>Médico</div>
+          <div>Valor</div>
+          <div>Status</div>
+        </div>
+        <div id="fat-rows"></div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /app -->
+
+<!-- ═══ MODALS ══════════════════════════════════════════════════════════ -->
+
+<!-- Add Patient -->
+<div class="modal-overlay" id="modal-add-patient">
+  <div class="modal">
+    <div class="modal-title">Cadastrar Paciente</div>
+    <div class="form-field"><label>NOME COMPLETO</label><input id="p-name" type="text" placeholder="Nome completo" /></div>
+    <div class="form-field"><label>DATA DE NASCIMENTO</label><input id="p-dob" type="date" /></div>
+    <div class="form-field"><label>CPF</label><input id="p-cpf" type="text" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)" /></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-patient')">Cancelar</button>
+      <button class="btn btn-blue" onclick="savePatient()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Doctor -->
+<div class="modal-overlay" id="modal-add-doctor">
+  <div class="modal">
+    <div class="modal-title">Adicionar Médico</div>
+    <div class="form-field"><label>NOME DO PROFISSIONAL</label><input id="d-name" type="text" placeholder="Dr. Nome Sobrenome" /></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-doctor')">Cancelar</button>
+      <button class="btn btn-blue" onclick="saveDoctor()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Slot Config -->
+<div class="modal-overlay" id="modal-slot-config">
+  <div class="modal">
+    <div class="modal-title">Intervalo entre Consultas</div>
+    <div class="form-field">
+      <label>DURAÇÃO DA CONSULTA (minutos)</label>
+      <select id="slot-duration">
+        <option value="30">30 minutos</option>
+        <option value="45" selected>45 minutos (padrão)</option>
+        <option value="60">60 minutos</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-slot-config')">Cancelar</button>
+      <button class="btn btn-blue" onclick="saveSlotConfig()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Schedule Appointment -->
+<div class="modal-overlay" id="modal-schedule">
+  <div class="modal">
+    <div class="modal-title" id="modal-schedule-title">Agendar Consulta</div>
+    <div class="form-field">
+      <label>PACIENTE</label>
+      <select id="sched-patient"></select>
+    </div>
+    <div class="form-field">
+      <label>TIPO DE CONSULTA</label>
+      <select id="sched-type" onchange="updateSchedType()">
+        <option value="consulta">Consulta (R$ 400,00)</option>
+        <option value="retorno">Retorno (gratuito)</option>
+      </select>
+    </div>
+    <div class="form-field" id="sched-value-field">
+      <label>VALOR (R$)</label>
+      <input id="sched-value" type="number" value="400" min="0" step="10" />
+    </div>
+    <div class="form-field">
+      <label>STATUS DE PAGAMENTO</label>
+      <select id="sched-payment">
+        <option value="pendente">Pendente</option>
+        <option value="pago">Pago</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-schedule')">Cancelar</button>
+      <button class="btn btn-blue" onclick="saveAppointment()">Agendar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reschedule -->
+<div class="modal-overlay" id="modal-reschedule">
+  <div class="modal">
+    <div class="modal-title">Reagendar Consulta</div>
+    <div class="form-field"><label>NOVA DATA</label><input id="reschedule-date" type="date" /></div>
+    <div class="form-field">
+      <label>NOVO HORÁRIO</label>
+      <select id="reschedule-slot"></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-reschedule')">Cancelar</button>
+      <button class="btn btn-blue" onclick="confirmReschedule()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Payment -->
+<div class="modal-overlay" id="modal-edit-payment">
+  <div class="modal">
+    <div class="modal-title">Editar Pagamento</div>
+    <div class="form-field">
+      <label>STATUS</label>
+      <select id="ep-status">
+        <option value="pendente">Pendente</option>
+        <option value="pago">Pago</option>
+      </select>
+    </div>
+    <div class="form-field" id="ep-value-wrap">
+      <label>VALOR (R$)</label>
+      <input id="ep-value" type="number" min="0" step="10" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-edit-payment')">Cancelar</button>
+      <button class="btn btn-blue" onclick="savePayment()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let state = {
+  doctors: ['Dr. João dePaula'],
+  patients: [],          // {id, name, dob, cpf}
+  appointments: [],      // {id, doctorIndex, date, time, patientId, type, value, paymentStatus}
+  currentDoctor: 0,
+  currentDate: new Date(),
+  slotDuration: 45,
+  currentScreen: 'home',
+  pendingSlot: null,     // {time} when scheduling
+  editingApptId: null,
+};
+
+// ═══════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if (u === 'admin' && p === 'depaula') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    renderDoctorTabs(); renderAgenda(); updateDateLabel();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+function doLogout() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  if (screen === 'faturamento') renderFaturamento();
+  if (screen === 'agenda') { renderDoctorTabs(); renderAgenda(); updateDateLabel(); }
+}
+
+// ═══════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+function calcAge(dob) {
+  const b = new Date(dob); const n = new Date();
+  let age = n.getFullYear() - b.getFullYear();
+  const m = n.getMonth() - b.getMonth();
+  if (m < 0 || (m === 0 && n.getDate() < b.getDate())) age--;
+  return age;
+}
+function fmtDate(d) {
+  return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+}
+function dateKey(d) {
+  return d.toISOString().split('T')[0];
+}
+function maskCPF(el) {
+  let v = el.value.replace(/\D/g, '');
+  if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+  else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+  else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+  el.value = v;
+}
+function generateSlots(duration) {
+  const slots = []; let h = 8, m = 0;
+  while (h < 19 || (h === 19 && m === 0)) {
+    slots.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`);
+    m += duration; if (m >= 60) { h += Math.floor(m/60); m = m % 60; }
+  }
+  return slots;
+}
+function getAppt(doctorIndex, date, time) {
+  const dk = dateKey(date);
+  return state.appointments.find(a => a.doctorIndex === doctorIndex && a.date === dk && a.time === time);
+}
+function getPatient(id) { return state.patients.find(p => p.id === id); }
+function fmtMoney(v) { return 'R$ ' + parseFloat(v).toLocaleString('pt-BR', {minimumFractionDigits:2}); }
+
+// ═══════════════════════════════════════════════
+// DOCTORS
+// ═══════════════════════════════════════════════
+function renderDoctorTabs() {
+  const el = document.getElementById('doctor-tabs');
+  el.innerHTML = state.doctors.map((d,i) =>
+    `<button class="doctor-tab ${i===state.currentDoctor?'active':''}" onclick="selectDoctor(${i})">${d}</button>`
+  ).join('');
+}
+function selectDoctor(i) {
+  state.currentDoctor = i; renderDoctorTabs(); renderAgenda();
+}
+function saveDoctor() {
+  const n = document.getElementById('d-name').value.trim();
+  if (!n) { showToast('Informe o nome do médico'); return; }
+  state.doctors.push(n);
+  document.getElementById('d-name').value = '';
+  closeModal('modal-add-doctor');
+  renderDoctorTabs(); showToast('Médico adicionado ✓');
+}
+
+// ═══════════════════════════════════════════════
+// PATIENTS
+// ═══════════════════════════════════════════════
+function savePatient() {
+  const name = document.getElementById('p-name').value.trim();
+  const dob  = document.getElementById('p-dob').value;
+  const cpf  = document.getElementById('p-cpf').value.trim();
+  if (!name || !dob || !cpf) { showToast('Preencha todos os campos'); return; }
+  state.patients.push({ id: Date.now(), name, dob, cpf });
+  document.getElementById('p-name').value = '';
+  document.getElementById('p-dob').value = '';
+  document.getElementById('p-cpf').value = '';
+  closeModal('modal-add-patient');
+  showToast('Paciente cadastrado ✓');
+}
+
+// ═══════════════════════════════════════════════
+// AGENDA
+// ═══════════════════════════════════════════════
+function updateDateLabel() {
+  document.getElementById('date-label').textContent = state.currentDate.toLocaleDateString('pt-BR', {day:'2-digit',month:'short',year:'numeric'});
+}
+function changeDate(d) {
+  const nd = new Date(state.currentDate);
+  nd.setDate(nd.getDate() + d);
+  state.currentDate = nd;
+  updateDateLabel(); renderAgenda();
+}
+function saveSlotConfig() {
+  state.slotDuration = parseInt(document.getElementById('slot-duration').value);
+  closeModal('modal-slot-config');
+  renderAgenda(); showToast('Intervalo atualizado ✓');
+}
+function renderAgenda() {
+  const slots = generateSlots(state.slotDuration);
+  const grid = document.getElementById('agenda-grid');
+  if (state.doctors.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div class="icon">👨‍⚕️</div><p>Adicione um médico para visualizar a agenda</p></div>';
+    return;
+  }
+  grid.innerHTML = slots.map(t => {
+    const appt = getAppt(state.currentDoctor, state.currentDate, t);
+    let content;
+    if (appt) {
+      const pat = getPatient(appt.patientId);
+      const cls = appt.type === 'retorno' ? 'return' : (appt.paymentStatus === 'pago' ? 'paid' : '');
+      content = `<div class="slot-appointment ${cls}">
+        <div class="appt-info">
+          <div class="appt-name">${pat ? pat.name : '–'}</div>
+          <div class="appt-meta">${pat ? calcAge(pat.dob) + ' anos' : ''} · ${appt.type === 'retorno' ? 'Retorno' : fmtMoney(appt.value)} · ${appt.paymentStatus === 'pago' ? '✓ Pago' : '⏳ Pendente'}</div>
+        </div>
+        <div class="appt-actions">
+          <button class="btn btn-ghost btn-sm" onclick="openReschedule('${appt.id}')">↔</button>
+          <button class="btn btn-red btn-sm" onclick="cancelAppt('${appt.id}')">✕</button>
+        </div>
+      </div>`;
+    } else {
+      content = `<button class="slot-empty" onclick="openSchedule('${t}')">+ Agendar</button>`;
+    }
+    return `<div class="agenda-slot"><div class="slot-time">${t}</div><div class="slot-content">${content}</div></div>`;
+  }).join('');
+}
+
+function openSchedule(time) {
+  if (state.patients.length === 0) { showToast('Cadastre um paciente primeiro'); return; }
+  state.pendingSlot = { time };
+  const sel = document.getElementById('sched-patient');
+  sel.innerHTML = state.patients.map(p => `<option value="${p.id}">${p.name} (${calcAge(p.dob)} anos)</option>`).join('');
+  document.getElementById('modal-schedule-title').textContent = `Agendar — ${time}`;
+  document.getElementById('sched-type').value = 'consulta';
+  document.getElementById('sched-value').value = 400;
+  document.getElementById('sched-value-field').style.display = '';
+  document.getElementById('sched-payment').value = 'pendente';
+  openModal('modal-schedule');
+}
+function updateSchedType() {
+  const t = document.getElementById('sched-type').value;
+  document.getElementById('sched-value-field').style.display = t === 'retorno' ? 'none' : '';
+}
+function saveAppointment() {
+  const patientId = parseInt(document.getElementById('sched-patient').value);
+  const type      = document.getElementById('sched-type').value;
+  const value     = type === 'retorno' ? 0 : parseFloat(document.getElementById('sched-value').value);
+  const payment   = type === 'retorno' ? 'retorno' : document.getElementById('sched-payment').value;
+  // Retorno: check if patient has prior paid consult with this doctor
+  if (type === 'retorno') {
+    const hasPaid = state.appointments.some(a => a.patientId === patientId && a.doctorIndex === state.currentDoctor && a.type === 'consulta' && a.paymentStatus === 'pago');
+    if (!hasPaid) { showToast('Retorno só pode ser agendado após consulta paga'); return; }
+  }
+  state.appointments.push({
+    id: 'a' + Date.now(),
+    doctorIndex: state.currentDoctor,
+    date: dateKey(state.currentDate),
+    time: state.pendingSlot.time,
+    patientId, type, value,
+    paymentStatus: type === 'retorno' ? 'retorno' : payment,
+  });
+  closeModal('modal-schedule');
+  renderAgenda(); showToast('Consulta agendada ✓');
+}
+function cancelAppt(id) {
+  if (!confirm('Cancelar este agendamento?')) return;
+  state.appointments = state.appointments.filter(a => a.id !== id);
+  renderAgenda(); showToast('Agendamento cancelado');
+}
+function openReschedule(id) {
+  state.editingApptId = id;
+  document.getElementById('reschedule-date').value = dateKey(state.currentDate);
+  const slots = generateSlots(state.slotDuration);
+  document.getElementById('reschedule-slot').innerHTML = slots.map(s => `<option value="${s}">${s}</option>`).join('');
+  openModal('modal-reschedule');
+}
+function confirmReschedule() {
+  const newDate = document.getElementById('reschedule-date').value;
+  const newTime = document.getElementById('reschedule-slot').value;
+  const appt = state.appointments.find(a => a.id === state.editingApptId);
+  if (!appt) return;
+  // Check conflict
+  const conflict = state.appointments.find(a => a.id !== appt.id && a.doctorIndex === appt.doctorIndex && a.date === newDate && a.time === newTime);
+  if (conflict) { showToast('Horário já ocupado nesta data'); return; }
+  appt.date = newDate; appt.time = newTime;
+  closeModal('modal-reschedule');
+  renderAgenda(); showToast('Consulta reagendada ✓');
+}
+
+// ═══════════════════════════════════════════════
+// FATURAMENTO
+// ═══════════════════════════════════════════════
+let fatFilter = 'all';
+function filterFat(f, el) {
+  fatFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderFatRows();
+}
+function renderFaturamento() {
+  // Stats
+  const paid    = state.appointments.filter(a => a.paymentStatus === 'pago');
+  const pending = state.appointments.filter(a => a.paymentStatus === 'pendente');
+  const returns = state.appointments.filter(a => a.type === 'retorno');
+  const total   = paid.reduce((s,a) => s + a.value, 0);
+  document.getElementById('fat-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">TOTAL RECEBIDO</div><div class="stat-value green">${fmtMoney(total)}</div></div>
+    <div class="stat-card"><div class="stat-label">CONSULTAS PAGAS</div><div class="stat-value blue">${paid.length}</div></div>
+    <div class="stat-card"><div class="stat-label">PENDENTES</div><div class="stat-value orange">${pending.length}</div></div>
+  `;
+  renderFatRows();
+}
+function renderFatRows() {
+  let list = [...state.appointments];
+  if (fatFilter === 'pago')     list = list.filter(a => a.paymentStatus === 'pago');
+  if (fatFilter === 'pendente') list = list.filter(a => a.paymentStatus === 'pendente');
+  if (fatFilter === 'retorno')  list = list.filter(a => a.type === 'retorno');
+  const container = document.getElementById('fat-rows');
+  if (list.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>Nenhum registro encontrado</p></div>';
+    return;
+  }
+  container.innerHTML = list.sort((a,b) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time)).map(a => {
+    const pat = getPatient(a.patientId);
+    const doc = state.doctors[a.doctorIndex] || '–';
+    const dt  = new Date(a.date + 'T00:00:00').toLocaleDateString('pt-BR');
+    let badge;
+    if (a.type === 'retorno') badge = `<span class="badge badge-blue">Retorno</span>`;
+    else if (a.paymentStatus === 'pago') badge = `<span class="badge badge-green">✓ Pago</span>`;
+    else badge = `<span class="badge badge-orange">⏳ Pendente</span>`;
+    return `<div class="fat-row">
+      <div><div class="patient-name">${pat ? pat.name : '–'}</div><div class="patient-meta">${a.time} · ${dt}</div></div>
+      <div class="cell">${dt}</div>
+      <div class="cell" style="font-size:13px;color:var(--text-secondary)">${doc}</div>
+      <div class="cell">${a.type === 'retorno' ? '—' : fmtMoney(a.value)}</div>
+      <div style="display:flex;align-items:center;gap:8px">${badge} <button class="btn btn-ghost btn-sm" onclick="openEditPayment('${a.id}')">Editar</button></div>
+    </div>`;
+  }).join('');
+}
+function openEditPayment(id) {
+  state.editingApptId = id;
+  const appt = state.appointments.find(a => a.id === id);
+  if (!appt) return;
+  document.getElementById('ep-status').value = appt.paymentStatus === 'retorno' ? 'pendente' : appt.paymentStatus;
+  document.getElementById('ep-value').value  = appt.value;
+  document.getElementById('ep-value-wrap').style.display = appt.type === 'retorno' ? 'none' : '';
+  openModal('modal-edit-payment');
+}
+function savePayment() {
+  const appt = state.appointments.find(a => a.id === state.editingApptId);
+  if (!appt) return;
+  appt.paymentStatus = document.getElementById('ep-status').value;
+  if (appt.type !== 'retorno') appt.value = parseFloat(document.getElementById('ep-value').value);
+  closeModal('modal-edit-payment');
+  renderFaturamento(); showToast('Pagamento atualizado ✓');
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+updateDateLabel();
+</script>
+</body>
+</html>
